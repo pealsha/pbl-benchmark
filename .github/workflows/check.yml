@@ -1,0 +1,16 @@
+name: Check distribution
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check public files and download link
+        run: |
+          sh .githooks/pre-commit
+          test -s LICENSE
+          grep -Fq 'https://github.com/pealsha/pbl-benchmark/releases/download/v1.0/pbl-benchmark-v1.0.zip' README.md

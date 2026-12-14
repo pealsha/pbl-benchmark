@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+git diff --cached --check
+unexpected=$(git ls-files | grep -Ev '^(README\.md|LICENSE|\.githooks/pre-commit|\.github/workflows/check\.yml)$' || true)
+if [ -n "$unexpected" ]; then
+  echo "Unexpected distribution files: $unexpected" >&2
+  exit 1
+fi
+if git grep --cached -n -I -E '[A-Za-z]:[\\/]Users[\\/]|/home/[^/]+' -- README.md LICENSE; then exit 1; fi
